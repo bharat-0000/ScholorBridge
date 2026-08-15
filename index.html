@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScholarEdge — Because Deadlines Don't Wait</title>
+<meta name="description" content="ScholarEdge helps students meet every deadline — research papers, projects, reports, resumes and presentations, handled end-to-end over WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FAF7F0;
+    --cream-dim: #F2EEE3;
+    --navy-900: #0A1830;
+    --navy-800: #0F2140;
+    --navy-700: #16294A;
+    --gold-600: #B8862E;
+    --gold-500: #C9982F;
+    --gold-400: #DDB65B;
+    --gold-100: #F4E7C6;
+    --ink: #15213A;
+    --slate: #5E6C86;
+    --line: #DCD3BE;
+    --line-dark: rgba(221,182,91,0.25);
+    --radius: 4px;
+    --wa: #22A559;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; overflow-x:hidden; max-width:100%;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    max-width:100%;
+  }
+  h1,h2,h3,.font-display{ font-family:'Playfair Display', serif; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ul{ list-style:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  :focus-visible{ outline:2px solid var(--gold-500); outline-offset:3px; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px; border-radius:999px;
+    font-weight:600; font-size:15px; letter-spacing:0.01em;
+    border:1px solid transparent; cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-gold{ background:linear-gradient(180deg, var(--gold-400), var(--gold-600)); color:var(--navy-900); box-shadow:0 8px 20px rgba(184,134,46,0.28); }
+  .btn-gold:hover{ box-shadow:0 12px 26px rgba(184,134,46,0.38); }
+  .btn-outline{ background:transparent; border-color:rgba(250,247,240,0.35); color:var(--cream); }
+  .btn-outline:hover{ background:rgba(250,247,240,0.08); }
+  .btn-wa{ background:var(--wa); color:#fff; box-shadow:0 8px 20px rgba(34,165,89,0.3); }
+  .btn-wa:hover{ box-shadow:0 12px 26px rgba(34,165,89,0.4); }
+  .btn-sm{ padding:9px 16px; font-size:13px; }
+
+  .icon-wa{ width:18px; height:18px; fill:currentColor; flex-shrink:0; }
+  .icon-mail{ width:17px; height:17px; fill:currentColor; flex-shrink:0; }
+  .btn-email{ background:transparent; border:1px solid var(--gold-500); color:var(--gold-400); }
+  .btn-email:hover{ background:rgba(201,152,47,0.1); }
+  .btn-email.on-light{ color:var(--navy-800); border-color:var(--navy-800); }
+  .btn-email.on-light:hover{ background:rgba(21,33,58,0.06); }
+  .btn-ig{
+    width:38px; height:38px; border-radius:50%; padding:0; flex-shrink:0;
+    background:radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .btn-ig svg{ width:18px; height:18px; fill:#fff; }
+  .btn-ig:hover{ transform:translateY(-2px); }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(10,24,48,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand img{ height:44px; width:44px; object-fit:contain; }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.1; }
+  .brand-text .name{ font-family:'Playfair Display', serif; font-weight:800; font-size:20px; color:var(--cream); letter-spacing:0.02em; }
+  .brand-text .name span{ color:var(--gold-400); }
+  .brand-text .tag{ font-size:10.5px; color:var(--gold-300, #DDB65B); text-transform:uppercase; letter-spacing:0.14em; opacity:0.85; }
+
+  .nav-links{ display:flex; align-items:center; gap:34px; }
+  .nav-links a{ color:var(--cream); font-size:14.5px; font-weight:500; opacity:0.85; transition:opacity .15s; }
+  .nav-links a:hover{ opacity:1; color:var(--gold-400); }
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{ display:none; background:none; border:none; color:var(--cream); font-size:26px; cursor:pointer; }
+
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+  @media (max-width:640px){
+    .nav-cta{ gap:10px; }
+    .nav-cta .btn-wa, .nav-cta .btn-email, .nav-cta .btn-ig{ display:none; }
+    .brand-text .tag{ display:none; }
+    .brand img{ height:36px; width:36px; }
+    .brand-text .name{ font-size:17px; }
+  }
+
+  /* ===== TICKER (boarding-pass strip) ===== */
+  .ticker{
+    background:var(--navy-900);
+    border-bottom:1px dashed var(--line-dark);
+    overflow:hidden;
+    position:relative;
+    padding:11px 0;
+  }
+  .ticker::before, .ticker::after{
+    content:""; position:absolute; top:0; bottom:0; width:60px; z-index:2;
+  }
+  .ticker::before{ left:0; background:linear-gradient(90deg, var(--navy-900), transparent); }
+  .ticker::after{ right:0; background:linear-gradient(270deg, var(--navy-900), transparent); }
+  .ticker-track{
+    display:flex; width:max-content;
+    animation: scroll-left 42s linear infinite;
+  }
+  .ticker-track span{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:0 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--gold-400); white-space:nowrap;
+  }
+  .ticker-track span::after{ content:"✦"; color:rgba(221,182,91,0.4); margin-left:22px; }
+  @keyframes scroll-left{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  .ticker-bottom{ background:var(--navy-800); }
+  .ticker-bottom .ticker-track{ animation-direction:reverse; animation-duration:38s; }
+  .ticker-bottom::before{ background:linear-gradient(90deg, var(--navy-800), transparent); }
+  .ticker-bottom::after{ background:linear-gradient(270deg, var(--navy-800), transparent); }
+
+  /* ===== HERO ===== */
+  .hero{
+    background:
+      radial-gradient(ellipse 900px 500px at 82% -10%, rgba(201,152,47,0.16), transparent 60%),
+      linear-gradient(180deg, var(--navy-900), var(--navy-800) 70%, var(--navy-700));
+    color:var(--cream);
+    padding:96px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(221,182,91,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(221,182,91,0.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image: radial-gradient(ellipse 700px 500px at 75% 20%, black, transparent 75%);
+    pointer-events:none;
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:50px; align-items:center; position:relative; z-index:1; }
+  @media (max-width:960px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold-400); border:1px solid var(--line-dark); padding:7px 14px; border-radius:999px;
+    margin-bottom:26px; background:rgba(221,182,91,0.06);
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--wa); box-shadow:0 0 0 3px rgba(34,165,89,0.25); }
+
+  .hero h1{
+    font-size:clamp(38px, 5.2vw, 64px);
+    font-weight:800; line-height:1.05; letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--gold-400); font-weight:700; }
+  .hero p.lead{ font-size:18px; color:#C9D2E2; max-width:520px; line-height:1.65; margin-bottom:34px; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-bottom:40px; }
+  .hero-meta{ display:flex; gap:34px; flex-wrap:wrap; }
+  .hero-meta div{ display:flex; flex-direction:column; }
+  .hero-meta .num{ font-family:'Playfair Display', serif; font-weight:800; font-size:28px; color:var(--gold-400); }
+  .hero-meta .lbl{ font-size:12.5px; color:#9DA9C2; text-transform:uppercase; letter-spacing:0.08em; margin-top:2px; }
+
+  /* Boarding pass visual */
+  .pass{
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:10px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    display:flex;
+    transform:rotate(2.5deg);
+    position:relative;
+    animation: floaty 5.5s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{ transform:rotate(2.5deg) translateY(0); } 50%{ transform:rotate(2.5deg) translateY(-10px); } }
+  .pass-main{ flex:1; padding:26px 24px; }
+  .pass-main .pass-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; }
+  .pass-main .pass-label{ font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--slate); }
+  .pass-main .pass-brand{ font-family:'Playfair Display', serif; font-weight:800; font-size:16px; }
+  .pass-main .pass-brand span{ color:var(--gold-600); }
+  .pass-route{ display:flex; align-items:center; gap:14px; margin:8px 0 20px; }
+  .pass-route .city{ font-family:'Playfair Display', serif; font-weight:800; font-size:26px; }
+  .pass-route .plane{ color:var(--gold-600); font-size:18px; }
+  .pass-fields{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .pass-fields .f-lbl{ font-family:'IBM Plex Mono', monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate); margin-bottom:3px; }
+  .pass-fields .f-val{ font-weight:700; font-size:14px; }
+  .pass-stub{
+    width:110px; border-left:2px dashed var(--line);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:18px 10px; gap:10px; background:var(--cream-dim); border-radius:0 10px 10px 0;
+  }
+  .pass-stub .f-val{ font-size:12px; text-align:center; }
+  .pass-stub .barcode{ width:100%; height:44px; background:repeating-linear-gradient(90deg, var(--navy-900) 0 2px, transparent 2px 5px); }
+  .pass::before, .pass::after{
+    content:""; position:absolute; width:22px; height:22px; background:var(--navy-800); border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .pass::before{ left:calc(100% - 132px); margin-top:0; }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section{ padding:96px 0; }
+  .section-tight{ padding:70px 0; }
+  .kicker{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--gold-600); margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .kicker::before{ content:""; width:26px; height:1px; background:var(--gold-600); }
+  .section h2{ font-size:clamp(28px,3.6vw,42px); font-weight:800; letter-spacing:-0.01em; max-width:650px; margin-bottom:14px; }
+  .section .sub{ color:var(--slate); font-size:16.5px; max-width:560px; line-height:1.6; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap; margin-bottom:50px; }
+
+  /* ===== UNIVERSITIES ===== */
+  .uni-band{ background:var(--cream-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:34px 0; }
+  .uni-row{ display:flex; align-items:center; justify-content:center; gap:38px; flex-wrap:wrap; }
+  .uni-row .u{ font-family:'Playfair Display', serif; font-weight:700; font-size:16.5px; color:var(--navy-800); opacity:0.72; letter-spacing:0.01em; }
+  .uni-row .sep{ color:var(--gold-600); opacity:0.5; }
+  .uni-caption{ text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--slate); margin-bottom:22px; }
+
+  /* ===== SERVICES (ticket cards) ===== */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;
+  }
+  @media (max-width:940px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){ .services-grid{ grid-template-columns:1fr; } }
+
+  .ticket{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    position:relative;
+    display:flex; flex-direction:column;
+    box-shadow:0 4px 18px rgba(21,33,58,0.05);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .ticket:hover{ transform:translateY(-5px); box-shadow:0 18px 34px rgba(21,33,58,0.12); border-color:var(--gold-500); }
+  .ticket-top{ padding:24px 24px 18px; flex:1; }
+  .ticket-num{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--slate); letter-spacing:0.08em; margin-bottom:12px; display:flex; justify-content:space-between; }
+  .ticket-title{ font-family:'Playfair Display', serif; font-weight:700; font-size:19px; margin-bottom:8px; }
+  .ticket-desc{ font-size:13.5px; color:var(--slate); line-height:1.55; }
+  .ticket-perf{
+    position:relative; height:0; border-top:1.5px dashed var(--line);
+  }
+  .ticket-perf::before, .ticket-perf::after{
+    content:""; position:absolute; top:-9px; width:18px; height:18px; background:var(--cream); border-radius:50%;
+  }
+  .ticket-perf::before{ left:-10px; }
+  .ticket-perf::after{ right:-10px; }
+  .ticket-bottom{ padding:18px 24px 22px; display:flex; align-items:center; justify-content:space-between; }
+  .ticket-price{ font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:20px; color:var(--navy-900); }
+  .ticket-price small{ font-size:11px; font-weight:500; color:var(--slate); display:block; margin-top:1px; }
+  .ticket-actions{ display:flex; gap:8px; flex-shrink:0; }
+  .ticket-cta{
+    width:38px; height:38px; border-radius:50%; background:var(--wa); color:#fff;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    box-shadow:0 6px 14px rgba(34,165,89,0.3); transition:transform .15s ease;
+  }
+  .ticket-cta:hover{ transform:scale(1.08); }
+  .ticket-cta svg{ width:18px; height:18px; fill:#fff; }
+  .ticket-cta.mail{ background:var(--navy-900); box-shadow:0 6px 14px rgba(10,24,48,0.25); }
+  .ticket-cta.mail svg{ width:16px; height:16px; }
+
+  .ticket.featured{ border-color:var(--gold-500); }
+  .ticket.featured .ticket-top{ background:linear-gradient(180deg, var(--gold-100), transparent); border-radius:10px 10px 0 0; }
+  .badge{
+    position:absolute; top:-11px; right:18px; background:var(--navy-900); color:var(--gold-400);
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+    padding:5px 12px; border-radius:999px; border:1px solid var(--gold-500);
+  }
+
+  /* ===== ACHIEVEMENTS ===== */
+  /* ===== WHY US ===== */
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:940px){ .why-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-card{
+    background:#fff; border:1px solid var(--line); border-radius:10px;
+    padding:28px 26px; position:relative; overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .why-card:hover{ transform:translateY(-5px); box-shadow:0 18px 34px rgba(21,33,58,0.1); border-color:var(--gold-500); }
+  .why-card .why-num{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--gold-600);
+    letter-spacing:0.1em; margin-bottom:14px; display:block;
+  }
+  .why-card h3{ font-family:'Playfair Display', serif; font-weight:700; font-size:19px; margin-bottom:10px; }
+  .why-card p{ font-size:14px; color:var(--slate); line-height:1.6; }
+  .why-card .why-stamp{
+    position:absolute; top:20px; right:20px; width:44px; height:44px; border-radius:50%;
+    border:1.5px dashed var(--gold-500); display:flex; align-items:center; justify-content:center;
+    font-size:18px; color:var(--gold-600); opacity:0.9; transform:rotate(8deg);
+  }
+  .why-card.wide{ grid-column:span 1; background:linear-gradient(160deg, var(--navy-900), var(--navy-700)); color:var(--cream); border-color:var(--navy-900); }
+  .why-card.wide h3{ color:var(--cream); }
+  .why-card.wide p{ color:#C9D2E2; }
+  .why-card.wide .why-num{ color:var(--gold-400); }
+  .why-card.wide .why-stamp{ border-color:var(--gold-400); color:var(--gold-400); }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-band{ background:var(--cream-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .how-grid{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:flex-start; gap:8px; }
+  @media (max-width:800px){ .how-grid{ grid-template-columns:1fr; } .how-arrow{ display:none; } }
+  .how-step{ text-align:left; padding:6px 4px; }
+  .how-step .step-tag{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.1em; color:var(--gold-600); text-transform:uppercase; margin-bottom:10px; display:block; }
+  .how-step h3{ font-family:'Playfair Display', serif; font-weight:700; font-size:19px; margin-bottom:8px; }
+  .how-step p{ font-size:14px; color:var(--slate); line-height:1.6; max-width:280px; }
+  .how-arrow{ display:flex; align-items:center; justify-content:center; height:100%; color:var(--gold-500); font-size:22px; padding-top:2px; }
+
+  .stats-band{
+    background:var(--navy-900); color:var(--cream);
+    padding:64px 0; position:relative; overflow:hidden;
+  }
+  .stats-band::before{
+    content:""; position:absolute; inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(221,182,91,0.045) 0 2px, transparent 2px 26px);
+  }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:30px; position:relative; z-index:1; text-align:center; }
+  @media (max-width:800px){ .stats-grid{ grid-template-columns:1fr 1fr; } }
+  .stat .n{ font-family:'Playfair Display', serif; font-weight:800; font-size:clamp(30px,4vw,44px); color:var(--gold-400); }
+  .stat .l{ font-size:12.5px; color:#AEB9CF; text-transform:uppercase; letter-spacing:0.1em; margin-top:6px; }
+
+  /* ===== TESTIMONIALS ===== */
+  .reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:940px){ .reviews-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){ .reviews-grid{ grid-template-columns:1fr; } }
+  .review{
+    background:#fff; border:1px solid var(--line); border-radius:10px; padding:26px 24px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .review .stars{ color:var(--gold-500); font-size:14px; letter-spacing:2px; }
+  .review p{ font-size:14.5px; line-height:1.65; color:var(--ink); font-style:italic; }
+  .review .who{ display:flex; align-items:center; gap:12px; margin-top:auto; }
+  .review .avatar{
+    width:38px; height:38px; border-radius:50%; background:var(--navy-800); color:var(--gold-400);
+    display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-weight:700; font-size:14px;
+  }
+  .review .who .name{ font-weight:700; font-size:13.5px; }
+  .review .who .uni{ font-size:12px; color:var(--slate); }
+
+  /* ===== CONTACT BAND ===== */
+  .contact-band{
+    background:linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    color:var(--cream);
+    border-radius:18px;
+    padding:56px 50px;
+    display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;
+    position:relative; overflow:hidden;
+  }
+  .contact-band::after{
+    content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,152,47,0.25), transparent 70%);
+  }
+  .contact-band h3{ font-size:clamp(24px,3vw,32px); font-weight:800; margin-bottom:10px; max-width:420px; }
+  .contact-band p{ color:#C9D2E2; font-size:15px; max-width:420px; }
+  .contact-actions{ display:flex; gap:14px; flex-wrap:wrap; position:relative; z-index:1; }
+
+  /* ===== FOOTER ===== */
+  footer{ background:var(--navy-900); color:#B9C2D6; padding:60px 0 26px; }
+  @media (max-width:480px){
+    footer .foot-grid > div:last-child{ padding-right:58px; }
+    .float-stack{ right:16px; bottom:16px; gap:10px; }
+    .wa-float{ width:52px; height:52px; }
+    .wa-float svg{ width:26px; height:26px; }
+    .mail-float, .ig-float{ width:40px; height:40px; }
+    .mail-float svg, .ig-float svg{ width:18px; height:18px; }
+  }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:46px; }
+  @media (max-width:800px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+  .foot-brand{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .foot-brand img{ height:38px; width:38px; }
+  .foot-brand .name{ font-family:'Playfair Display', serif; font-weight:800; color:var(--cream); font-size:18px; }
+  .foot-brand .name span{ color:var(--gold-400); }
+  footer p.tagline{ font-size:13.5px; max-width:260px; line-height:1.6; }
+  footer h4{ font-size:12.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-400); margin-bottom:16px; }
+  footer .flinks li{ margin-bottom:11px; font-size:14px; }
+  footer .flinks a{ overflow-wrap:anywhere; word-break:break-word; }
+  footer .flinks a:hover{ color:var(--gold-400); }
+  .foot-bottom{ border-top:1px solid var(--line-dark); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12.5px; color:#7E8AA5; }
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .float-stack{ position:fixed; right:22px; bottom:22px; z-index:80; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .wa-float{
+    width:60px; height:60px; border-radius:50%; background:var(--wa); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(34,165,89,0.45);
+    animation:pulse-wa 2.6s ease-in-out infinite;
+  }
+  .wa-float svg{ width:30px; height:30px; fill:#fff; }
+  @keyframes pulse-wa{ 0%,100%{ box-shadow:0 10px 26px rgba(34,165,89,0.45); } 50%{ box-shadow:0 10px 26px rgba(34,165,89,0.75), 0 0 0 10px rgba(34,165,89,0.12); } }
+  .wa-float:hover{ transform:scale(1.06); }
+  .mail-float{
+    width:48px; height:48px; border-radius:50%; background:var(--navy-900); color:var(--gold-400);
+    border:1px solid var(--gold-500);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(10,24,48,0.35); transition:transform .15s ease;
+  }
+  .mail-float svg{ width:22px; height:22px; fill:var(--gold-400); }
+  .mail-float:hover{ transform:scale(1.08); }
+  .ig-float{
+    width:48px; height:48px; border-radius:50%;
+    background:radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(214,36,159,0.35); transition:transform .15s ease;
+  }
+  .ig-float svg{ width:22px; height:22px; fill:#fff; }
+  .ig-float:hover{ transform:scale(1.08); }
+
+  /* ===== MOBILE MENU ===== */
+  .mobile-menu{
+    display:none; position:fixed; inset:0; z-index:70; background:var(--navy-900);
+    flex-direction:column; padding:26px 28px; gap:26px;
+  }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{ color:var(--cream); font-size:20px; font-family:'Playfair Display', serif; font-weight:700; }
+  .mobile-menu .close{ align-self:flex-end; font-size:30px; background:none; border:none; color:var(--cream); cursor:pointer; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="scholaredge-logo.png" alt="ScholarEdge logo">
+      <div class="brand-text">
+        <div class="name">SCHOLAR<span>EDGE</span></div>
+        <div class="tag">Because deadlines don't wait</div>
+      </div>
+    </a>
+    <nav class="nav-links">
+      <a href="#why-us">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#universities">Universities</a>
+      <a href="#achievements">Our Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I'd%20like%20to%20know%20more%20about%20your%20services.">
+        <svg class="icon-wa" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+        WhatsApp Us
+      </a>
+      <a class="btn btn-email btn-sm" href="mailto:scholorbridge@gmail.com?subject=Enquiry%20from%20ScholarEdge%20website" aria-label="Email us">
+        <svg class="icon-mail" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+      </a>
+      <a class="btn btn-ig" target="_blank" rel="noopener" href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ixuiu1y" aria-label="Message us on Instagram">
+        <svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+      </a>
+      <button class="nav-toggle" id="menuOpen" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close" id="menuClose" aria-label="Close menu">✕</button>
+  <a href="#services">Services</a>
+  <a href="#why-us">Why Us</a>
+  <a href="#universities">Universities</a>
+  <a href="#achievements">Our Work</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="https://wa.me/918595600917" target="_blank" rel="noopener" style="color:var(--gold-400)">Chat on WhatsApp</a>
+  <a href="mailto:scholorbridge@gmail.com" style="color:var(--gold-400)">Email: scholorbridge@gmail.com</a>
+  <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ixuiu1y" target="_blank" rel="noopener" style="color:var(--gold-400)">Instagram: @scholoredge</a>
+</div>
+
+<!-- ===== TOP TICKER ===== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTop">
+    <span>Every college work is completed here</span>
+    <span>Leave the stress, enjoy the success</span>
+    <span>Research papers · Projects · Reports · Resumes</span>
+    <span>We are up for every kind of work, any deadline</span>
+    <span>Every college work is completed here</span>
+    <span>Leave the stress, enjoy the success</span>
+    <span>Research papers · Projects · Reports · Resumes</span>
+    <span>We are up for every kind of work, any deadline</span>
+  </div>
+</div>
+
+<div id="top"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Handled end-to-end on WhatsApp</div>
+      <h1>Because <em>deadlines</em><br>don't wait.</h1>
+      <p class="lead">ScholarEdge is your academic partner for research papers, projects, reports, resumes and presentations — priced clearly, delivered on time, one WhatsApp message away.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20need%20help%20with%20my%20academic%20work.%20Can%20you%20guide%20me%3F">
+          <svg class="icon-wa" viewBox="0 0 448 512" fill="var(--navy-900)"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          Start on WhatsApp
+        </a>
+        <a class="btn btn-outline" href="#services">See services &amp; pricing</a>
+        <a class="btn btn-email" href="mailto:scholorbridge@gmail.com?subject=Enquiry%20from%20ScholarEdge%20website">
+          <svg class="icon-mail" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          Email Us
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="num">89+</div><div class="lbl">Papers Published</div></div>
+        <div><div class="num">400+</div><div class="lbl">Videos Edited</div></div>
+        <div><div class="num">9</div><div class="lbl">Campuses Served</div></div>
+        <div><div class="num">0</div><div class="lbl">Missed Deadlines</div></div>
+      </div>
+    </div>
+
+    <div class="pass">
+      <div class="pass-main">
+        <div class="pass-top">
+          <div>
+            <div class="pass-label">Boarding pass</div>
+            <div class="pass-brand">SCHOLAR<span>EDGE</span></div>
+          </div>
+          <div class="pass-label" style="text-align:right">Class<br><strong style="color:var(--ink)">On-Time</strong></div>
+        </div>
+        <div class="pass-route">
+          <span class="city">DUE</span>
+          <span class="plane">✈</span>
+          <span class="city">DONE</span>
+        </div>
+        <div class="pass-fields">
+          <div><div class="f-lbl">Passenger</div><div class="f-val">You</div></div>
+          <div><div class="f-lbl">Service</div><div class="f-val">Report</div></div>
+          <div><div class="f-lbl">Status</div><div class="f-val" style="color:var(--wa)">Confirmed</div></div>
+          <div><div class="f-lbl">Gate</div><div class="f-val">WhatsApp</div></div>
+          <div><div class="f-lbl">Seat</div><div class="f-val">1A</div></div>
+          <div><div class="f-lbl">Fare</div><div class="f-val">Fixed</div></div>
+        </div>
+      </div>
+      <div class="pass-stub">
+        <div class="f-lbl">Ticket</div>
+        <div class="f-val">SE-0429</div>
+        <div class="barcode"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIVERSITIES ===== -->
+<section class="uni-band" id="universities">
+  <div class="wrap">
+    <div class="uni-caption">Trusted by students across</div>
+    <div class="uni-row">
+      <span class="u">Chandigarh University</span><span class="sep">•</span>
+      <span class="u">Chitkara University</span><span class="sep">•</span>
+      <span class="u">Delhi University</span><span class="sep">•</span>
+      <span class="u">Pune University</span><span class="sep">•</span>
+      <span class="u">Graphic Era</span><span class="sep">•</span>
+      <span class="u">UPES</span><span class="sep">•</span>
+      <span class="u">VIT Vellore</span><span class="sep">•</span>
+      <span class="u">LPU</span><span class="sep">•</span>
+      <span class="u">D.Y. Patil</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="section" id="why-us">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Why fly with us</div>
+        <h2>Built by students who missed deadlines too.</h2>
+        <p class="sub">We've sat where you're sitting — 2am, half a paper written, submission at 9. Here's what we do differently.</p>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-num">01 · PRICE</span>
+        <div class="why-stamp">₹</div>
+        <h3>Fixed, upfront pricing</h3>
+        <p>Every service has one clear rate — you know the fare before you book, no surprise charges after.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-num">02 · SPEED</span>
+        <div class="why-stamp">⏱</div>
+        <h3>Built for tight deadlines</h3>
+        <p>Most work is turned around in 24–72 hours. If your submission is tomorrow, message us — we still take off.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-num">03 · ACCESS</span>
+        <div class="why-stamp">💬</div>
+        <h3>Everything on WhatsApp</h3>
+        <p>No account to make, no dashboard to learn. Send a message, get a price, track progress in the same chat.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-num">04 · QUALITY</span>
+        <div class="why-stamp">✓</div>
+        <h3>Properly cited, plagiarism-free</h3>
+        <p>Research papers, project reports and assignments are referenced correctly and checked before they reach you.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-num">05 · RANGE</span>
+        <div class="why-stamp">✦</div>
+        <h3>Any kind of academic work</h3>
+        <p>From a single poster to a full project report — if it's academic or creative, we're up for it. Don't see it listed? Ask.</p>
+      </div>
+      <div class="why-card wide reveal">
+        <span class="why-num">06 · PEOPLE</span>
+        <div class="why-stamp">🎓</div>
+        <h3>By students, for students</h3>
+        <p>We're not a faceless agency. We're students who understand the syllabus, the professor, and the panic — because we've lived it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Fare chart</div>
+        <h2>One clear price for every deliverable.</h2>
+        <p class="sub">No hidden charges, no guesswork. Pick a service, tap the WhatsApp icon on the ticket, and we take it from there.</p>
+      </div>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 01</span><span>PAPER</span></div>
+          <div class="ticket-title">Research Paper</div>
+          <div class="ticket-desc">Fully researched, properly cited and formatted to your department's guidelines.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">₹1,299 <small>per paper</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20want%20a%20Research%20Paper%20done.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20want%20a%20Research%20Paper%20done&body=Hi%20ScholarEdge%21%20I%20want%20a%20Research%20Paper%20done.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 02</span><span>PROJECT</span></div>
+          <div class="ticket-title">Mini Project</div>
+          <div class="ticket-desc">From concept to submission — scope varies, so we quote after understanding your brief.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">As per project <small>custom quote</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20have%20a%20Mini%20Project.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20have%20a%20Mini%20Project&body=Hi%20ScholarEdge%21%20I%20have%20a%20Mini%20Project.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 03</span><span>REPORT</span></div>
+          <div class="ticket-title">Project Report</div>
+          <div class="ticket-desc">Clean, submission-ready reports. Price flexes a little with page count.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">From ₹499 <small>by length</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20want%20a%20Project%20Report.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20want%20a%20Project%20Report&body=Hi%20ScholarEdge%21%20I%20want%20a%20Project%20Report.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 04</span><span>RESUME</span></div>
+          <div class="ticket-title">Resume Building</div>
+          <div class="ticket-desc">A crisp, recruiter-ready resume built around what makes you worth calling.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">₹199 <small>per resume</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20want%20a%20Resume%20built.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20want%20a%20Resume%20built&body=Hi%20ScholarEdge%21%20I%20want%20a%20Resume%20built.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 05</span><span>DESIGN</span></div>
+          <div class="ticket-title">Canva Posters</div>
+          <div class="ticket-desc">Eye-catching posters for events, clubs and assignments, designed to your brief.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">₹249 <small>per poster</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20want%20a%20Canva%20Poster%20designed.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20want%20a%20Canva%20Poster%20designed&body=Hi%20ScholarEdge%21%20I%20want%20a%20Canva%20Poster%20designed.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 06</span><span>SLIDES</span></div>
+          <div class="ticket-title">Presentation / PPT</div>
+          <div class="ticket-desc">Clean, well-structured slides that make your point without the design struggle.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">₹99 <small>per deck</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20want%20a%20Presentation%2FPPT%20made.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20want%20a%20Presentation/PPT%20made&body=Hi%20ScholarEdge%21%20I%20want%20a%20Presentation/PPT%20made.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 07</span><span>LAB</span></div>
+          <div class="ticket-title">Online Assignments &amp; Experiments</div>
+          <div class="ticket-desc">Assignments, virtual labs and experiment write-ups, completed correctly and on time.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">₹99 <small>per task</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20need%20an%20Online%20Assignment%2FExperiment%20done.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20need%20an%20Online%20Assignment/Experiment%20done&body=Hi%20ScholarEdge%21%20I%20need%20an%20Online%20Assignment/Experiment%20done.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 08</span><span>NOTES</span></div>
+          <div class="ticket-title">Examination Notes</div>
+          <div class="ticket-desc">Full-syllabus notes with proper diagrams and easy language — as a webpage plus Word/PDF.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">₹199 <small>per subject</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20want%20Examination%20Notes%20for%20a%20subject.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20want%20Examination%20Notes%20for%20a%20subject&body=Hi%20ScholarEdge%21%20I%20want%20Examination%20Notes%20for%20a%20subject.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 09</span><span>CERTS</span></div>
+          <div class="ticket-title">LinkedIn / Coursera Course Completion</div>
+          <div class="ticket-desc">Course modules completed properly so the certificate lands on your profile.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">₹349 <small>per course</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20want%20help%20completing%20a%20LinkedIn%2FCoursera%20course.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20want%20help%20completing%20a%20LinkedIn/Coursera%20course&body=Hi%20ScholarEdge%21%20I%20want%20help%20completing%20a%20LinkedIn/Coursera%20course.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal">
+        <div class="ticket-top">
+          <div class="ticket-num"><span>SE / 10</span><span>REEL</span></div>
+          <div class="ticket-title">Video / Reel Editing</div>
+          <div class="ticket-desc">Edited to the format and mood you need — college fests, projects, or personal reels.</div>
+        </div>
+        <div class="ticket-perf"></div>
+        <div class="ticket-bottom">
+          <div class="ticket-price">As per demand <small>custom quote</small></div>
+          <div class="ticket-actions">
+            <a class="ticket-cta" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20need%20Video%2FReel%20Editing.%20Here%20are%20my%20details%3A">
+            <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          </a>
+            <a class="ticket-cta mail" href="mailto:scholorbridge@gmail.com?subject=Enquiry%3A%20Hi%20ScholarEdge%21%20I%20need%20Video/Reel%20Editing&body=Hi%20ScholarEdge%21%20I%20need%20Video/Reel%20Editing.%20Here%20are%20my%20details%3A" aria-label="Email us about this">
+            <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+          </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket reveal" style="align-items:center; justify-content:center; text-align:center; padding:20px;">
+        <div style="padding:24px;">
+          <div class="ticket-title" style="margin-bottom:10px;">Don't see your task?</div>
+          <div class="ticket-desc" style="margin-bottom:18px;">We take on every kind of academic and creative work — tell us what you need and we'll quote it.</div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I%20have%20a%20task%20that's%20not%20listed.%20Here's%20what%20I%20need%3A">Ask on WhatsApp</a>
+            <a class="btn btn-email on-light btn-sm" href="mailto:scholorbridge@gmail.com?subject=Custom%20work%20enquiry&body=Hi%20ScholarEdge%2C%20I%20have%20a%20task%20that's%20not%20listed.%20Here's%20what%20I%20need%3A">Email Us</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-band section-tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Boarding process</div>
+        <h2>Three steps, start to landing.</h2>
+      </div>
+    </div>
+    <div class="how-grid">
+      <div class="how-step reveal">
+        <span class="step-tag">Step 01 · Check-in</span>
+        <h3>Message us on WhatsApp</h3>
+        <p>Tell us what you need and when it's due. Takes less time than filling a form.</p>
+      </div>
+      <div class="how-arrow reveal">→</div>
+      <div class="how-step reveal">
+        <span class="step-tag">Step 02 · Confirm</span>
+        <h3>Get your price, confirm</h3>
+        <p>We quote a fixed price on the spot. Confirm and we start immediately.</p>
+      </div>
+      <div class="how-arrow reveal">→</div>
+      <div class="how-step reveal">
+        <span class="step-tag">Step 03 · Landing</span>
+        <h3>Receive it before your deadline</h3>
+        <p>Your completed work lands back in the same WhatsApp chat, ready to submit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACHIEVEMENTS ===== -->
+<section class="stats-band" id="achievements">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--gold-400)">Track record</div>
+    <h2 class="font-display" style="font-size:clamp(24px,3vw,32px); font-weight:800; margin-bottom:34px; max-width:520px;">Work delivered, deadlines kept.</h2>
+    <div class="stats-grid">
+      <div class="stat"><div class="n">89+</div><div class="l">Papers Published</div></div>
+      <div class="stat"><div class="n">400+</div><div class="l">Videos Edited</div></div>
+      <div class="stat"><div class="n">1200+</div><div class="l">Assignments Delivered</div></div>
+      <div class="stat"><div class="n">9+</div><div class="l">Campuses Served</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- bottom ticker -->
+<div class="ticker ticker-bottom" aria-hidden="true">
+  <div class="ticker-track" id="tickerBottom">
+    <span>Chandigarh University</span>
+    <span>Chitkara University</span>
+    <span>Delhi University</span>
+    <span>Pune University</span>
+    <span>Graphic Era</span>
+    <span>UPES</span>
+    <span>VIT Vellore</span>
+    <span>LPU</span>
+    <span>D.Y. Patil</span>
+    <span>Chandigarh University</span>
+    <span>Chitkara University</span>
+    <span>Delhi University</span>
+    <span>Pune University</span>
+    <span>Graphic Era</span>
+    <span>UPES</span>
+    <span>VIT Vellore</span>
+    <span>LPU</span>
+    <span>D.Y. Patil</span>
+  </div>
+</div>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">By students, for students</div>
+        <h2>What flying with ScholarEdge feels like.</h2>
+        <p class="sub">Real notes from people who messaged us at 2am before a submission — and still made it on time.</p>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I messaged them two days before my report deadline, half-panicking. They understood my topic in one call and delivered a properly structured draft I could actually submit."</p>
+        <div class="who"><div class="avatar">R</div><div><div class="name">Riya M.</div><div class="uni">Chitkara University</div></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The examination notes were exactly what I needed — full syllabus, simple language, and diagrams that actually made sense in the exam hall."</p>
+        <div class="who"><div class="avatar">A</div><div><div class="name">Aman S.</div><div class="uni">LPU</div></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Everything happens on WhatsApp, so there's no confusing dashboard to figure out. I sent my brief, got a price, and got my report back before the due date."</p>
+        <div class="who"><div class="avatar">P</div><div><div class="name">Priya D.</div><div class="uni">Pune University</div></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"My presentation looked like something a design team made, not a last-minute PPT. Cost me less than a coffee run, honestly."</p>
+        <div class="who"><div class="avatar">K</div><div><div class="name">Karan V.</div><div class="uni">VIT Vellore</div></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"They edited my fest reel in a day flat, and it looked way more professional than what I'd have managed on my own."</p>
+        <div class="who"><div class="avatar">S</div><div><div class="name">Sanya T.</div><div class="uni">UPES</div></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Clear pricing, no back and forth. I knew exactly what my project report would cost before I sent a single file."</p>
+        <div class="who"><div class="avatar">V</div><div><div class="name">Vivek N.</div><div class="uni">Graphic Era</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section-tight" id="contact">
+  <div class="wrap">
+    <div class="contact-band reveal">
+      <div>
+        <h3>Your deadline is already counting down.</h3>
+        <p>Send us your brief on WhatsApp and get a fixed price back in minutes — no forms, no waiting.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I'd%20like%20to%20get%20started.">
+          <svg class="icon-wa" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn btn-outline" href="mailto:scholorbridge@gmail.com">scholorbridge@gmail.com</a>
+        <a class="btn btn-ig" target="_blank" rel="noopener" href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ixuiu1y" aria-label="Message us on Instagram">
+          <svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="scholaredge-logo.png" alt="ScholarEdge logo">
+          <div class="name">SCHOLAR<span>EDGE</span></div>
+        </div>
+        <p class="tagline">Because deadlines don't wait. Academic and creative work, done properly, on WhatsApp.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="flinks">
+          <li><a href="#services">Research Paper</a></li>
+          <li><a href="#services">Project Reports</a></li>
+          <li><a href="#services">Resume Building</a></li>
+          <li><a href="#services">Examination Notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="flinks">
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#universities">Universities</a></li>
+          <li><a href="#achievements">Our work</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="flinks">
+          <li><a href="https://wa.me/918595600917" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+          <li><a href="mailto:scholorbridge@gmail.com">scholorbridge@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ixuiu1y" target="_blank" rel="noopener">@scholoredge</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ScholarEdge. All rights reserved.</span>
+      <span>Because deadlines don't wait.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING CONTACT BUTTONS ===== -->
+<div class="float-stack">
+  <a class="ig-float" target="_blank" rel="noopener" href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=ixuiu1y" aria-label="Message us on Instagram">
+    <svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+  </a>
+  <a class="mail-float" href="mailto:scholorbridge@gmail.com?subject=Enquiry%20from%20ScholarEdge%20website" aria-label="Email us">
+    <svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+  </a>
+  <a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/918595600917?text=Hi%20ScholarEdge!%20I'd%20like%20to%20know%20more." aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.4h-.1c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.7z"/></svg>
+  </a>
+</div>
+
+<script>
+  // mobile menu
+  const menuOpen = document.getElementById('menuOpen');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuOpen.addEventListener('click', () => mobileMenu.classList.add('open'));
+  menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
